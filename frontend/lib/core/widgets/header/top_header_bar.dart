@@ -64,19 +64,25 @@ class TopHeaderBar extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(1),
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: libraryLogo == null
-                      ? const Icon(Icons.menu_book,
-                          color: AppColors.white, size: 20)
-                      : ClipRRect(
-                          borderRadius: BorderRadius.circular(6),
-                          child: Image.memory(libraryLogo!,
-                              width: 34, height: 34, fit: BoxFit.contain)),
-                ),
+  padding: const EdgeInsets.all(1),
+  decoration: BoxDecoration(
+    color: AppColors.white.withValues(alpha: 0.18),
+    borderRadius: BorderRadius.circular(8),
+  ),
+  child: libraryLogo == null
+      ? const Icon(Icons.menu_book,
+          color: AppColors.white, size: 20)
+      : ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: Image.memory(
+            libraryLogo!,
+            width: 34,
+            height: 34,
+            fit: BoxFit.cover, // Changed from BoxFit.contain
+          ),
+        ),
+),
+
                 const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

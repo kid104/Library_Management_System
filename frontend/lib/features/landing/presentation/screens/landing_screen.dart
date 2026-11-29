@@ -143,7 +143,7 @@ class _LandingScreenState extends State<LandingScreen>
                     ),
                     child: libraryService.settings.libraryLogo == null
                         ? const Icon(Icons.menu_book, color: AppColors.white, size: 22)
-                        : ClipRRect(borderRadius: BorderRadius.circular(6), child: Image.memory(libraryService.settings.libraryLogo!, width: 38, height: 38, fit: BoxFit.contain)),
+                        : ClipRRect(borderRadius: BorderRadius.circular(6), child: Image.memory(libraryService.settings.libraryLogo!, width: 38, height: 38, fit: BoxFit.cover)),
                   ),
                   const SizedBox(width: 12),
                   Text(
@@ -860,14 +860,14 @@ class _LandingScreenState extends State<LandingScreen>
               Text(
                 '© 2026 Library Management System. All rights reserved.',
                 style: TextStyle(
-                  color: AppColors.adminText,
+                  color: AppColors.password,
                   fontSize: 12,
                 ),
               ),
               Text(
                 'Better Readers · Stronger Communities · Brighter Futures',
                 style: TextStyle(
-                  color: AppColors.adminText,
+                  color: AppColors.password,
                   fontSize: 12,
                 ),
               ),
