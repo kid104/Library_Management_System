@@ -1,25 +1,34 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
-import 'package:library_management_system/core/constants/app_colors.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
+    const brightness = AppColors.isDark ? Brightness.dark : Brightness.light;
+    const schemePrimary =
+        AppColors.isDark ? AppColors.primaryAccent : AppColors.primary;
+
     return ThemeData(
+      brightness: brightness,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primary,
-        primary: AppColors.primary,
-        onPrimary: AppColors.white,
+        seedColor: schemePrimary,
+        brightness: brightness,
+        primary: schemePrimary,
+        onPrimary: AppColors.isDark ? AppColors.primaryDark : AppColors.white,
         surface: AppColors.surface,
         onSurface: AppColors.textPrimary,
         error: AppColors.errorDark,
       ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.dialogBackground,
+        surfaceTintColor: Colors.transparent,
+      ),
       scaffoldBackgroundColor: AppColors.background,
       useMaterial3: true,
       fontFamily: 'Roboto',
-      textSelectionTheme: const TextSelectionThemeData(
-        cursorColor: AppColors.primary,
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: schemePrimary,
         selectionColor: AppColors.accentBorder,
-        selectionHandleColor: AppColors.primary,
+        selectionHandleColor: schemePrimary,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.primary,
@@ -48,14 +57,14 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primary,
-          side: const BorderSide(color: AppColors.primary),
+          foregroundColor: schemePrimary,
+          side: BorderSide(color: schemePrimary),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: BorderSide(color: schemePrimary, width: 1.5),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),

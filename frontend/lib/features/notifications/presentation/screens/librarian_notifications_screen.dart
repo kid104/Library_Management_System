@@ -46,26 +46,27 @@ class _LibrarianNotificationsScreenState
     });
 
     try {
-      final notifications = await _getNotificationsUseCase(position: widget.position);
+      final notifications =
+          await _getNotificationsUseCase(position: widget.position);
 
       if (!mounted) return;
 
       setState(() {
-        _notifications = notifications
-            .where((notification) {
-              final today = DateTime.now();
-              final expiry = notification.validUntil;
-              if (notification.notificationType == 'ANNOUNCEMENT') {
-                return expiry == null || !DateTime(expiry.year, expiry.month, expiry.day).isBefore(DateTime(today.year, today.month, today.day));
-              }
-              final createdAt = notification.createdAt;
-              return createdAt != null &&
-                  !createdAt.isBefore(DateTime.now().subtract(const Duration(days: 7))) &&
-                  !createdAt.isAfter(DateTime.now());
-            })
-            .toList()
-          ..sort((a, b) =>
-              (b.createdAt ?? DateTime(1970)).compareTo(
+        _notifications = notifications.where((notification) {
+          final today = DateTime.now();
+          final expiry = notification.validUntil;
+          if (notification.notificationType == 'ANNOUNCEMENT') {
+            return expiry == null ||
+                !DateTime(expiry.year, expiry.month, expiry.day)
+                    .isBefore(DateTime(today.year, today.month, today.day));
+          }
+          final createdAt = notification.createdAt;
+          return createdAt != null &&
+              !createdAt
+                  .isBefore(DateTime.now().subtract(const Duration(days: 7))) &&
+              !createdAt.isAfter(DateTime.now());
+        }).toList()
+          ..sort((a, b) => (b.createdAt ?? DateTime(1970)).compareTo(
                 a.createdAt ?? DateTime(1970),
               ));
         _currentPage = 0;
@@ -258,20 +259,28 @@ class _LibrarianNotificationsScreenState
             children: [
               Icon(_notificationIcon(type), color: color),
               const SizedBox(width: 12),
-              Expanded(child: Text(notification.title)),
+              Expanded(
+                child: Text(
+                  notification.title,
+                  style: const TextStyle(color: AppColors.textPrimary,fontWeight: FontWeight.bold),
+                ),
+              ),
             ],
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(notification.message),
+              Text(
+                notification.message,
+                style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+              ),
               if (notification.details != null) ...[
                 const SizedBox(height: 12),
                 Text(
                   notification.details!,
                   style: const TextStyle(
-                    color: Colors.black54,
+                    color: AppColors.textPrimary,
                     height: 1.5,
                   ),
                 ),
@@ -280,7 +289,7 @@ class _LibrarianNotificationsScreenState
               Text(
                 _timeAgo(notification.createdAt),
                 style: const TextStyle(
-                  color: AppColors.grey,
+                  color: AppColors.textPrimary,
                   fontSize: 12,
                 ),
               ),
@@ -431,15 +440,17 @@ class _LibrarianNotificationsScreenState
                                   Icon(
                                     filter.$2,
                                     size: 17,
-                                    color:
-                                        selected ? AppColors.white : filterColor,
+                                    color: selected
+                                        ? AppColors.white
+                                        : filterColor,
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
                                     '${filter.$1} (${_countFor(filter.$1)})',
                                     style: TextStyle(
-                                      color:
-                                          selected ? AppColors.white : filterColor,
+                                      color: selected
+                                          ? AppColors.white
+                                          : filterColor,
                                       fontWeight: selected
                                           ? FontWeight.w600
                                           : FontWeight.normal,
@@ -518,7 +529,7 @@ class _LibrarianNotificationsScreenState
                                         Text(
                                           notification.title,
                                           style: TextStyle(
-                                            color: primaryBlue,
+                                            color: AppColors.textPrimary,
                                             fontSize: 14,
                                             fontWeight: notification.isRead
                                                 ? FontWeight.w500
@@ -529,7 +540,7 @@ class _LibrarianNotificationsScreenState
                                         Text(
                                           notification.message,
                                           style: const TextStyle(
-                                            color: AppColors.primaryAccent,
+                                            color: AppColors.textPrimary,
                                             fontSize: 13,
                                             height: 1.4,
                                           ),
@@ -539,7 +550,7 @@ class _LibrarianNotificationsScreenState
                                           Text(
                                             notification.details!,
                                             style: const TextStyle(
-                                              color: AppColors.primaryAccent,
+                                              color: AppColors.textPrimary,
                                               fontSize: 12,
                                               height: 1.4,
                                             ),
@@ -575,7 +586,7 @@ class _LibrarianNotificationsScreenState
                                       Text(
                                         _timeAgo(notification.createdAt),
                                         style: const TextStyle(
-                                          color: AppColors.primaryAccent,
+                                          color: AppColors.textPrimary,
                                           fontSize: 11,
                                         ),
                                       ),

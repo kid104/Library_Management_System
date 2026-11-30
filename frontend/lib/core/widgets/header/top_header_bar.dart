@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:library_management_system/core/constants/app_colors.dart';
 
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../../features/auth/domain/entities/user.dart';
+import '../full_screen_image_dialog.dart';
 
 class TopHeaderBar extends StatelessWidget {
   final UserRole currentRole;
@@ -60,29 +60,27 @@ class TopHeaderBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           InkWell(
-            onTap: onReturnToLanding,
             child: Row(
               children: [
                 Container(
-  padding: const EdgeInsets.all(1),
-  decoration: BoxDecoration(
-    color: AppColors.white.withValues(alpha: 0.18),
-    borderRadius: BorderRadius.circular(8),
-  ),
-  child: libraryLogo == null
-      ? const Icon(Icons.menu_book,
-          color: AppColors.white, size: 20)
-      : ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: Image.memory(
-            libraryLogo!,
-            width: 34,
-            height: 34,
-            fit: BoxFit.cover, // Changed from BoxFit.contain
-          ),
-        ),
-),
-
+                  padding: const EdgeInsets.all(1),
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: libraryLogo == null
+                      ? const Icon(Icons.menu_book,
+                          color: AppColors.white, size: 20)
+                      : ClipRRect(
+                          borderRadius: BorderRadius.circular(6),
+                          child: Image.memory(
+                            libraryLogo!,
+                            width: 34,
+                            height: 34,
+                            fit: BoxFit.cover, // Changed from BoxFit.contain
+                          ),
+                        ),
+                ),
                 const SizedBox(width: 10),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,14 +138,15 @@ class TopHeaderBar extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
-                            color:
-                                isSelected ? AppColors.white : AppColors.transparent,
+                            color: isSelected
+                                ? AppColors.white
+                                : AppColors.transparent,
                             borderRadius: BorderRadius.circular(8),
                             boxShadow: isSelected
                                 ? [
                                     BoxShadow(
-                                      color:
-                                          AppColors.black.withValues(alpha: 0.1),
+                                      color: AppColors.black
+                                          .withValues(alpha: 0.1),
                                       blurRadius: 4,
                                       offset: const Offset(0, 2),
                                     ),
@@ -213,7 +212,8 @@ class TopHeaderBar extends StatelessWidget {
                   children: [
                     Icon(Icons.lock_outline, size: 18),
                     SizedBox(width: 10),
-                    Text('Change Password',style: TextStyle(color: AppColors.textPrimary)),
+                    Text('Change Password',
+                        style: TextStyle(color: AppColors.textPrimary)),
                   ],
                 ),
               ),
@@ -246,20 +246,29 @@ class TopHeaderBar extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 17,
-                    backgroundColor: AppColors.white,
-                    foregroundColor: AppColors.primary,
-                    backgroundImage: avatarImage,
-                    child: avatarImage == null
-                        ? Text(
-                            initials,
-                            style: const TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
+                  GestureDetector(
+                    onTap: avatarImage == null
+                        ? null
+                        : () => showFullScreenImageDialog(
+                              context,
+                              image: avatarImage,
+                              semanticLabel: 'Profile photo',
                             ),
-                          )
-                        : null,
+                    child: CircleAvatar(
+                      radius: 17,
+                      backgroundColor: AppColors.white,
+                      foregroundColor: AppColors.primary,
+                      backgroundImage: avatarImage,
+                      child: avatarImage == null
+                          ? Text(
+                              initials,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            )
+                          : null,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   if (currentAccount != null) ...[

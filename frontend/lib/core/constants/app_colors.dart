@@ -12,7 +12,7 @@ class AppColors {
   // THEME SELECTION
   // ===========================================================================
 
-  static const String selectedTheme = 'warm';
+  static const String selectedTheme = 'midnight';
 
   static const bool isDark = selectedTheme == 'dark';
 
@@ -101,7 +101,7 @@ static const Color password = selectedTheme == 'dark'
               ? Color(0xFF244B5A)
               : selectedTheme == 'forest'
                   ? Color(0xFF365447)
-                  : Color(0xFF514746);
+                  : Color.fromARGB(255, 12, 12, 11);
 
   static const Color textSecondary = selectedTheme == 'dark'
       ? Color(0xFFCBD5E1)

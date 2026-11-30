@@ -717,7 +717,8 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                         style: const TextStyle(
                           fontSize: 12,
                           color: primaryBlue,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.bold
+                          
                         ),
                       ),
                     ),
@@ -728,6 +729,7 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                       child: Text(
                         book.author,
                         overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: AppColors.textPrimary,fontWeight: FontWeight.bold)
                       ),
                     ),
                   ),
@@ -737,12 +739,14 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontFamily: 'monospace',
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.bold
                       ),
                     ),
                   ),
-                  DataCell(Text(book.category)),
-                  DataCell(Text(book.totalCopies.toString())),
-                  DataCell(Text(book.availableCopies.toString())),
+                  DataCell(Text(book.category,style: TextStyle(color: AppColors.textPrimary,fontWeight: FontWeight.bold))),
+                  DataCell(Text(book.totalCopies.toString(),style: TextStyle(color: AppColors.textPrimary,fontWeight: FontWeight.bold))),
+                  DataCell(Text(book.availableCopies.toString(),style: TextStyle(color: AppColors.textPrimary,fontWeight: FontWeight.bold))),
                   DataCell(
                     Container(
                       padding: const EdgeInsets.symmetric(
@@ -767,7 +771,7 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                       ),
                     ),
                   ),
-                  DataCell(Text(book.location)),
+                  DataCell(Text(book.location,style: TextStyle(color: AppColors.textPrimary,fontWeight: FontWeight.bold))),
                   DataCell(
                     Row(
                       mainAxisSize: MainAxisSize.min,

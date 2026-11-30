@@ -3,6 +3,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../data/datasources/settings_remote_data_source.dart';
 import 'package:provider/provider.dart';
 import 'package:library_management_system/core/constants/app_colors.dart';
+import '../../../../core/widgets/full_screen_image_dialog.dart';
 
 import '../../../../core/di/injector.dart';
 import '../../../library/presentation/providers/library_service.dart';
@@ -69,18 +70,27 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
   }
 
   Future<void> _pickAndUploadLogo() async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 85);
+    final picked = await ImagePicker()
+        .pickImage(source: ImageSource.gallery, imageQuality: 85);
     if (picked == null || !mounted) return;
-    setState(() { _selectedLogoName = picked.name; _isUploadingLogo = true; });
+    setState(() {
+      _selectedLogoName = picked.name;
+      _isUploadingLogo = true;
+    });
     try {
-      await SettingsRemoteDataSource().uploadLogo(await picked.readAsBytes(), picked.name);
+      await SettingsRemoteDataSource()
+          .uploadLogo(await picked.readAsBytes(), picked.name);
       await context.read<LibraryService>().loadSettingsFromApi();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Library logo uploaded.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Library logo uploaded.')));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Logo upload failed: $e')));
-    } finally { if (mounted) setState(() => _isUploadingLogo = false); }
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Logo upload failed: $e')));
+    } finally {
+      if (mounted) setState(() => _isUploadingLogo = false);
+    }
   }
 
   // =========================================================
@@ -305,6 +315,8 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final libraryLogo = context.watch<LibraryService>().settings.libraryLogo;
+
     if (_isLoading) {
       return const Center(
         child: CircularProgressIndicator(
@@ -357,27 +369,56 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                         const SizedBox(height: 14),
                         Row(children: [
                           if (_selectedLogoName != null)
-                            Expanded(child: Text('Selected: $_selectedLogoName', overflow: TextOverflow.ellipsis)) ,
+                            Expanded(
+                                child: Text('Selected: $_selectedLogoName',
+                                    overflow: TextOverflow.ellipsis)),
+                          if (libraryLogo != null) ...[
+                            Tooltip(
+                              message: 'View library logo',
+                              child: InkWell(
+                                onTap: () => showFullScreenImageDialog(
+                                  context,
+                                  image: MemoryImage(libraryLogo),
+                                  semanticLabel: 'Library logo',
+                                ),
+                                borderRadius: BorderRadius.circular(6),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Image.memory(
+                                    libraryLogo,
+                                    width: 40,
+                                    height: 40,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
                           OutlinedButton.icon(
-  onPressed: _isUploadingLogo ? null : _pickAndUploadLogo,
-  style: OutlinedButton.styleFrom(
-    foregroundColor: AppColors.textPrimary, // Colors the upload icon
-    side: BorderSide(color: AppColors.textPrimary), // Colors the border outline
-    // backgroundColor: Colors.transparent, // Optional: add a fill color
-  ),
-  icon: _isUploadingLogo
-      ? const SizedBox(
-          width: 16,
-          height: 16,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        )
-      : const Icon(Icons.upload),
-  label: const Text(
-    'Upload Logo',
-    style: TextStyle(color: AppColors.textPrimary),
-  ),
-),
-
+                            onPressed:
+                                _isUploadingLogo ? null : _pickAndUploadLogo,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors
+                                  .textPrimary, // Colors the upload icon
+                              side: BorderSide(
+                                  color: AppColors
+                                      .textPrimary), // Colors the border outline
+                              // backgroundColor: Colors.transparent, // Optional: add a fill color
+                            ),
+                            icon: _isUploadingLogo
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.upload),
+                            label: const Text(
+                              'Upload Logo',
+                              style: TextStyle(color: AppColors.textPrimary),
+                            ),
+                          ),
                         ]),
                       ],
                     ),
@@ -397,7 +438,6 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                                     controller: _maxBooksPerStudentController,
                                     label: 'Maximum Books Per Student',
                                     suffix: 'Books',
-                                  
                                     minimum: 1,
                                   ),
                                   const SizedBox(height: 16),

@@ -22,7 +22,7 @@ class EditBookDialog extends StatefulWidget {
 
 class _EditBookDialogState extends State<EditBookDialog> {
   static const Color _primary = AppColors.primaryAccent;
-  static const Color _dark = AppColors.primary;
+  static const Color _dark = AppColors.textPrimary;
 
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _titleController;

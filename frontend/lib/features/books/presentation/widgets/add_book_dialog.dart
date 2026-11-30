@@ -29,7 +29,7 @@ class AddBookDialog extends StatefulWidget {
 
 class _AddBookDialogState extends State<AddBookDialog> {
   static const Color _blue = AppColors.primaryAccent;
-  static const Color _dark = AppColors.primary;
+  static const Color _dark = AppColors.textPrimary;
   static const Color _muted = AppColors.textSecondary;
   static const Color _line = AppColors.border;
   static const Color _panel = AppColors.accentSurface;
@@ -310,11 +310,10 @@ class _AddBookDialogState extends State<AddBookDialog> {
             ),
           ),
           IconButton(
-            tooltip: 'Close',
-            onPressed: _saving ? null : () => Navigator.pop(context, false),
-            icon: const Icon(Icons.close),
-            color: AppColors.textPrimary
-          ),
+              tooltip: 'Close',
+              onPressed: _saving ? null : () => Navigator.pop(context, false),
+              icon: const Icon(Icons.close),
+              color: AppColors.textPrimary),
         ],
       ),
     );
@@ -436,13 +435,12 @@ class _AddBookDialogState extends State<AddBookDialog> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: _metadata == null
-                  ? const Color(0xFFFFF4ED)
+                  ? AppColors.warningSurface
                   : AppColors.successSurfaceSoft,
               borderRadius: BorderRadius.circular(9),
               border: Border.all(
-                color: _metadata == null
-                    ? const Color(0xFFFCD2B8)
-                    : const Color(0xFFA6E4B7),
+                color:
+                    _metadata == null ? AppColors.warning : AppColors.success,
               ),
             ),
             child: Row(
@@ -450,9 +448,8 @@ class _AddBookDialogState extends State<AddBookDialog> {
                 Icon(
                   _metadata == null ? Icons.info_outline : Icons.check_circle,
                   size: 18,
-                  color: _metadata == null
-                      ? const Color(0xFFB54708)
-                      : const Color(0xFF079455),
+                  color:
+                      _metadata == null ? AppColors.warning : AppColors.success,
                 ),
                 const SizedBox(width: 8),
                 Expanded(child: Text(_lookupMessage!)),
@@ -476,7 +473,9 @@ class _AddBookDialogState extends State<AddBookDialog> {
   }) {
     return Expanded(
       child: Material(
-        color: selected ? AppColors.white : AppColors.transparent,
+        color: selected
+            ? AppColors.containerSurfaceElevated
+            : AppColors.transparent,
         borderRadius: BorderRadius.circular(7),
         child: InkWell(
           borderRadius: BorderRadius.circular(7),
@@ -493,7 +492,7 @@ class _AddBookDialogState extends State<AddBookDialog> {
                     label,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: selected ? _blue : _muted,
+                      color: AppColors.textPrimary,
                       fontSize: 12,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),
@@ -546,7 +545,10 @@ class _AddBookDialogState extends State<AddBookDialog> {
                   ),
                   child: const Text(
                     'Open Library',
-                    style: TextStyle(fontSize: 11, color: Color(0xFF067647)),
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.success,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 7),
@@ -804,7 +806,8 @@ class _AddBookDialogState extends State<AddBookDialog> {
                 fontSize: 13,
               ),
             ),
-            if (required) const Text(' *', style: TextStyle(color: AppColors.red)),
+            if (required)
+              const Text(' *', style: TextStyle(color: AppColors.red)),
           ],
         ),
       );
@@ -826,7 +829,6 @@ class _AddBookDialogState extends State<AddBookDialog> {
           _dialogLabel(label, required: required),
           TextFormField(
             controller: controller,
-            
             enabled: !_saving,
             keyboardType: numeric ? TextInputType.number : TextInputType.text,
             maxLines: maxLines,
@@ -859,7 +861,7 @@ class _AddBookDialogState extends State<AddBookDialog> {
         hintText: hint,
         prefixIcon: Icon(icon, size: 19, color: _muted),
         filled: true,
-        fillColor: const Color(0xFFFCFCFD),
+        fillColor: AppColors.inputBackground,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         border: OutlineInputBorder(
@@ -904,7 +906,7 @@ class _BarcodeScannerDialogState extends State<_BarcodeScannerDialog> {
             ListTile(
               title: const Text('Scan ISBN Barcode'),
               tileColor: AppColors.primary,
-              titleTextStyle: TextStyle(color: AppColors.password),
+              titleTextStyle: const TextStyle(color: AppColors.password),
               trailing: IconButton(
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close, color: AppColors.password),
@@ -933,14 +935,13 @@ class _BarcodeScannerDialogState extends State<_BarcodeScannerDialog> {
               ),
             ),
             Container(
-  padding: const EdgeInsets.all(12),
-  color: AppColors.primary, // <-- Background fill color
-  child: const Text(
-    'Place the book barcode inside the camera frame.',
-    style: TextStyle(color: AppColors.password),
-  ),
-),
-
+              padding: const EdgeInsets.all(12),
+              color: AppColors.primary, // <-- Background fill color
+              child: const Text(
+                'Place the book barcode inside the camera frame.',
+                style: TextStyle(color: AppColors.password),
+              ),
+            ),
           ],
         ),
       ),
@@ -1082,14 +1083,14 @@ class _WindowsBarcodeScannerDialogState
             children: [
               ListTile(
                 title: const Text('Scan ISBN Barcode'),
-                tileColor: AppColors.password,
+                tileColor: AppColors.primary,
+                titleTextStyle: const TextStyle(color: AppColors.password),
                 trailing: IconButton(
-                  onPressed: _loading || _detected
-                      ? null
-                      : () => unawaited(_finish(null)),
-                  icon: const Icon(Icons.close),
-                  color: AppColors.iconPrimary
-                ),
+                    onPressed: _loading || _detected
+                        ? null
+                        : () => unawaited(_finish(null)),
+                    icon: const Icon(Icons.close),
+                    color: AppColors.iconPrimary),
               ),
               Expanded(
                 child: _loading
@@ -1111,18 +1112,17 @@ class _WindowsBarcodeScannerDialogState
                               ),
               ),
               Container(
-  width: double.infinity,
-  padding: const EdgeInsets.all(12),
-  color: AppColors.password, // <-- Replace with your background color
-  child: Text(
-    _errorMessage == null
-        ? 'Place the book barcode inside the camera frame.'
-        : 'You can close this window and enter the ISBN manually.',
-    style: const TextStyle(color: AppColors.textPrimary),
-    textAlign: TextAlign.center,
-  ),
-),
-
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                color: AppColors.primary,
+                child: Text(
+                  _errorMessage == null
+                      ? 'Place the book barcode inside the camera frame.'
+                      : 'You can close this window and enter the ISBN manually.',
+                  style: const TextStyle(color: AppColors.password),
+                  textAlign: TextAlign.center,
+                ),
+              ),
             ],
           ),
         ),
